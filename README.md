@@ -32,6 +32,25 @@ Then **restart the desktop app**.
 
 The installer walks every `%APPDATA%\Claude\claude-code\X.Y.Z\` directory and patches each one. It's idempotent — safe to re-run.
 
+### What gets patched: `-Target`
+
+By default the installer only patches the **desktop-app-bundled** claude. The native standalone CLI at `~\.local\bin\claude.exe` (the one you launch from terminals) is left alone, because shell aliases / PATH shims usually handle that case.
+
+Pick what to patch with `-Target`:
+
+```powershell
+.\install.ps1                # desktop app only (default)
+.\install.ps1 -Target cli    # native CLI only
+.\install.ps1 -Target all    # both
+```
+
+### Wrapper exe resolution
+
+The installer looks for `claude-wrapper.exe` in:
+
+1. `~\.claude\claude-wrapper\claude-wrapper.exe` (the default build location).
+2. The script's own directory (`$PSScriptRoot`) as a fallback — so building and installing from a cloned repo dir works too.
+
 ## After a desktop-app update
 
 The desktop app unpacks each new Claude Code release into a fresh `claude-code\X.Y.Z\` directory, which won't have the wrapper. Re-run `install.ps1` after any update.
