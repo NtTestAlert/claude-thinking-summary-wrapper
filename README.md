@@ -1,6 +1,7 @@
 # claude-desktop-wrapper
 
 A tiny Go shim that injects fixed CLI flags into every invocation of the Claude Code binary bundled inside the **Claude desktop app** on Windows.
+Also works on VSCode and potentially other IDE integrations, if you wrap the cli version's exe (-Target param).
 
 ## Why
 
